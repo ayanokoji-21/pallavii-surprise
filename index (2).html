@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe8f0"><title>A little note for Pallavi 💗</title>
+<style>
+:root{--pink:#e978a4;--deep:#b94f7d;--ink:#70495b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(135deg,#ffe5ef,#fff7fa 48%,#ffdce9);overflow-x:hidden}
+#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.petal{position:absolute;top:-35px;opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(480deg);opacity:.08}}
+.wrap{position:relative;z-index:1;width:min(92%,600px);margin:28px auto;padding:28px 22px 24px;background:rgba(255,255,255,.92);border:1px solid #f5bfd2;border-radius:28px;box-shadow:0 18px 55px rgba(174,91,126,.16);text-align:center;animation:appear .9s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.teddy{font-size:86px;display:inline-block;filter:drop-shadow(0 8px 5px #e8b6c7);animation:bob 2.7s ease-in-out infinite;transform-origin:bottom}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+h1{font-size:clamp(2.25rem,9vw,3.3rem);line-height:1.08;color:var(--deep);margin:12px 0 18px}
+.intro{font-size:1.12rem;line-height:1.7;margin:0 auto 18px;max-width:470px}
+.note{background:#fff1f6;border:1.5px dashed #e7a9c0;border-radius:22px;padding:20px 18px;margin:22px 0;font-size:1.05rem;line-height:1.65}.note p{margin:0 0 12px}.note p:last-child{margin:0}
+.buttons{display:flex;flex-direction:column;align-items:center;gap:12px;margin:22px 0}
+button{font:inherit;border:0;border-radius:999px;padding:13px 20px;min-width:min(100%,240px);font-size:1rem;cursor:pointer;transition:transform .2s,box-shadow .2s}
+button:active{transform:scale(.97)}.primary{color:white;background:linear-gradient(135deg,#ee83ad,#d95e91);box-shadow:0 9px 22px #e8a9c2}.secondary{color:#9c5875;background:#ffedf3}
+button:hover{transform:translateY(-2px);box-shadow:0 10px 22px #e8bfd0}
+.reply{display:none;background:#fff0f5;border-radius:22px;padding:20px;margin:18px 0;line-height:1.65;font-size:1.08rem;animation:appear .5s ease both}.reply.show{display:block}
+.music{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:#fff5f8;border-radius:18px;padding:12px;margin:20px 0}
+.music button{min-width:0;padding:10px 17px;font-size:.95rem;background:#f9dce8;color:#87465f}.music small{display:block;width:100%;font-family:Arial,sans-serif;font-size:.76rem;color:#9a7484}
+.games{margin-top:28px;text-align:left}.games h2{text-align:center;color:var(--deep);font-size:1.8rem;margin-bottom:8px}.sub{text-align:center;font-size:.95rem;opacity:.8;margin:0 0 18px}
+.game{background:#fff5f8;border:1px solid #f3c7d8;border-radius:22px;padding:17px;margin:14px 0;text-align:center}
+.game h3{color:#a84f76;margin:2px 0 8px;font-size:1.2rem}.game p{line-height:1.5;margin:8px 0 12px}
+.game button{min-width:0;margin:4px;background:#f9dce8;color:#87465f;padding:11px 16px}
+.game .play{background:linear-gradient(135deg,#ee83ad,#d95e91);color:white}
+.game-status{min-height:25px;color:#9c4f72;font-weight:bold}
+.teddy-game{font-size:44px;display:block;margin:8px}
+.catch-area{height:180px;position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(135deg,#ffe6ef,#fff9fb);border:1px dashed #e7a9c0;margin:12px 0}
+.catch-heart{position:absolute;min-width:0;padding:0;background:transparent;font-size:27px;line-height:1;box-shadow:none}
+.envelopes{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:12px 0}.envelopes button{font-size:32px;min-width:74px;padding:13px 10px}
+.footer{font-size:.88rem;opacity:.75;margin-top:22px}.heart{position:fixed;pointer-events:none;z-index:3;animation:pop 1.8s ease-out forwards}
+@keyframes pop{0%{transform:translateY(0) scale(.5);opacity:0}15%{opacity:1}100%{transform:translateY(-170px) translateX(var(--x)) scale(1.35);opacity:0}}
+@media(min-width:600px){.wrap{margin:48px auto;padding:36px 34px}}
+</style></head>
+<body><div id="petals"></div>
+<main class="wrap">
+<div class="teddy">🧸</div><h1>Hey Pallavi,<br>I'm sorry. 💗</h1>
+<p class="intro">I’m sorry I fell asleep while we were talking last night. I wasn’t trying to ignore you — I just got sleepy and didn’t realise I’d dozed off.</p>
+<section class="note"><p>I really like talking to you, even when it’s about the most random things. I should’ve said goodnight instead of disappearing mid-conversation.</p><p>Can you forgive this sleepy idiot? 🥺</p></section>
+<div class="music"><button id="musicBtn" type="button">▶ Play our song</button><small id="musicHint">Add an audio file named <b>song.mp3</b> beside this page. Use music you have permission to share.</small><audio id="song" src="song.mp3" preload="none" loop></audio></div>
+<div class="buttons"><button class="primary" id="forgive" type="button">Okay, I forgive you 💗</button><button class="secondary" id="mad" type="button">I'm still a little mad 🙃</button></div>
+<div class="reply" id="reply" aria-live="polite"></div>
+
+<section class="games">
+<h2>Little games for you 💕</h2><p class="sub">A tiny distraction, made just for Pallavi.</p>
+<div class="game">
+<h3>1. Give the teddy some love 🧸</h3><span class="teddy-game" id="teddyFace">🧸</span>
+<p id="teddyText">Tap the button 5 times to cheer up this teddy.</p>
+<button class="play" id="teddyTap" type="button">Give teddy a hug 💗</button>
+<div class="game-status" id="teddyStatus" aria-live="polite">Hugs: 0 / 5</div>
+</div>
+<div class="game">
+<h3>2. Catch the floating hearts 💗</h3>
+<p>Press start, then tap as many hearts as you can before time runs out!</p>
+<button class="play" id="catchStart" type="button">Start game</button>
+<div class="catch-area" id="catchArea" aria-label="Heart catching game"></div>
+<div class="game-status" id="catchStatus" aria-live="polite">Score: 0 · Time: 15s</div>
+</div>
+<div class="game">
+<h3>3. Find the hidden love letter 💌</h3>
+<p>One of these envelopes has a little note inside. Choose carefully!</p>
+<div class="envelopes"><button type="button" data-envelope="0" aria-label="Envelope one">✉️</button><button type="button" data-envelope="1" aria-label="Envelope two">✉️</button><button type="button" data-envelope="2" aria-label="Envelope three">✉️</button></div>
+<div class="game-status" id="letterStatus" aria-live="polite">Pick an envelope to find your surprise.</div>
+<button id="letterAgain" type="button">Shuffle envelopes 🔄</button>
+</div>
+</section>
+<div class="footer">Made with a little pink, a tiny teddy, and a genuine sorry. 🌷</div>
+</main>
+<script>
+const petals=document.getElementById('petals'),symbols=['🌸','💗','♡','🌷'];
+for(let i=0;i<17;i++){const p=document.createElement('span');p.className='petal';p.textContent=symbols[i%symbols.length];p.style.left=(Math.random()*100)+'%';p.style.animationDuration=(8+Math.random()*9)+'s';p.style.animationDelay=(-Math.random()*14)+'s';p.style.fontSize=(13+Math.random()*15)+'px';p.style.setProperty('--drift',(Math.random()*120-60)+'px');petals.appendChild(p)}
+const reply=document.getElementById('reply');
+function hearts(){for(let i=0;i<18;i++){const h=document.createElement('span');h.className='heart';h.textContent=['💗','💕','✨','🌸'][i%4];h.style.left=(15+Math.random()*70)+'%';h.style.bottom='20%';h.style.setProperty('--x',(Math.random()*180-90)+'px');h.style.animationDelay=(Math.random()*.5)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),2400)}}
+document.getElementById('forgive').addEventListener('click',()=>{reply.textContent='You just made my day. 💗 Thank you, Pallavi. Next time I’ll say goodnight before sleep wins. Deal? 🧸';reply.classList.add('show');hearts()});
+document.getElementById('mad').addEventListener('click',()=>{reply.textContent='That’s fair. I’ll give you time — no pressure. I just wanted you to know I’m genuinely sorry. 🌷';reply.classList.add('show')});
+const audio=document.getElementById('song'),musicBtn=document.getElementById('musicBtn'),hint=document.getElementById('musicHint');
+musicBtn.addEventListener('click',async()=>{if(!audio.paused){audio.pause();musicBtn.textContent='▶ Play our song';return}try{await audio.play();musicBtn.textContent='Ⅱ Pause song';hint.textContent=''}catch(e){hint.textContent='Song file not found yet. Upload song.mp3 beside index.html.'}});
+audio.addEventListener('ended',()=>musicBtn.textContent='▶ Play our song');
+
+let hugs=0;document.getElementById('teddyTap').addEventListener('click',()=>{hugs++;document.getElementById('teddyStatus').textContent=`Hugs: ${Math.min(hugs,5)} / 5`;if(hugs>=5){document.getElementById('teddyFace').textContent='🥰';document.getElementById('teddyText').textContent='Teddy is all happy now. Sending one tiny hug back to you!';document.getElementById('teddyStatus').textContent='Mission complete! ✨'}else{document.getElementById('teddyFace').textContent=['🧸','🐻','🥹','😊','🥰'][hugs]}});
+let score=0,time=15,timer=null,playing=false;
+const area=document.getElementById('catchArea'),catchStatus=document.getElementById('catchStatus');
+function spawnHeart(){if(!playing)return;const b=document.createElement('button');b.className='catch-heart';b.type='button';b.textContent=['💗','💖','💕','💘'][Math.floor(Math.random()*4)];b.style.left=Math.random()*85+'%';b.style.top=Math.random()*72+'%';b.setAttribute('aria-label','Catch heart');b.addEventListener('click',()=>{if(!playing)return;score++;catchStatus.textContent=`Score: ${score} · Time: ${time}s`;b.remove()});area.appendChild(b);setTimeout(()=>b.remove(),1100)}
+document.getElementById('catchStart').addEventListener('click',()=>{clearInterval(timer);score=0;time=15;playing=true;area.innerHTML='';catchStatus.textContent='Score: 0 · Time: 15s';document.getElementById('catchStart').textContent='Playing…';const spawn=setInterval(()=>{if(playing)spawnHeart();else clearInterval(spawn)},430);timer=setInterval(()=>{time--;catchStatus.textContent=`Score: ${score} · Time: ${time}s`;if(time<=0){playing=false;clearInterval(timer);document.getElementById('catchStart').textContent='Play again';area.innerHTML='';catchStatus.textContent=`Time's up! You caught ${score} hearts. 💗`}},1000);spawnHeart()});
+let secret=Math.floor(Math.random()*3),letterFound=false;
+document.querySelectorAll('[data-envelope]').forEach(btn=>btn.addEventListener('click',()=>{if(letterFound)return;const n=Number(btn.dataset.envelope);if(n===secret){letterFound=true;btn.textContent='💌';document.getElementById('letterStatus').textContent='You found it! “Pallavi, you make ordinary days feel a little brighter. 💗”'}else{btn.textContent='♡';document.getElementById('letterStatus').textContent='Not this one… try another envelope!'} }));
+document.getElementById('letterAgain').addEventListener('click',()=>{secret=Math.floor(Math.random()*3);letterFound=false;document.querySelectorAll('[data-envelope]').forEach(b=>b.textContent='✉️');document.getElementById('letterStatus').textContent='Envelopes shuffled! Find the hidden note.'});
+</script></body></html>
